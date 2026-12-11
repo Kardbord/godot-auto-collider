@@ -27,7 +27,7 @@ Add it under your project's `addons/auto_collider/` (anything under
 `dev/` is a `.gdignore`-d development harness and is inert when included):
 
 ```sh
-git submodule add https://github.com/<you>/godot-auto-collider.git addons/auto_collider
+git submodule add https://github.com/Kardbord/godot-auto-collider.git addons/auto_collider
 ```
 
 Then enable **AutoCollider** under *Project Settings → Plugins*. Optionally
@@ -114,10 +114,7 @@ suite.
   seam/spec collection, runtime mapping/flips/multi-polygon/re-entry).
 - **GUT** is vendored at `dev/dev/addons/gut/`.
 - The dev project sees the addon at `res://addons/auto_collider` through a
-  **symlink to this repo root**. Create it once:
-  ```sh
-  cd dev/dev/addons && ln -s ../../../ auto_collider
-  ```
+  **symlink to this repo root**.
 - The committed cache starts empty; rebake after enabling to see it work
   (add a test scene or just save any scene containing an `AutoCollider`).
 
