@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AutoColliderCache" format=3 uid="uid://oy6cvmknui45"]
+
+[ext_resource type="Script" uid="uid://dbgrupn31qleu" path="res://addons/auto_collider/auto_collider_cache.gd" id="1_cache"]
+
+[resource]
+script = ExtResource("1_cache")
+entries = {}

@@ -1,0 +1,5 @@
+# Godot 4+ specific ignores
+.godot/
+
+# GUT test reports and editor artifacts
+.gut_editor/
