@@ -1,0 +1,3 @@
+# Godot will not scan or import anything under dev/ when this repo root is
+# opened or included as an addon (addons/auto_collider). The real development
+# project lives inside dev/dev/ and is scanned normally there.
