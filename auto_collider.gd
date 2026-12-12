@@ -264,15 +264,20 @@ func _apply_baked_polygons() -> void:
 func _warn_if_body_shared(body: CollisionObject2D) -> void:
 	if _warned_shared_body:
 		return
+	# Only a sibling AutoCollider that resolves to THIS body is a real conflict:
+	# each AutoCollider targets its own sprite's nearest body, so AutoColliders
+	# on nested bodies (one body owning another) share no polygons and the
+	# re-entry sweep never touches the other's colliders. Keep descending so a
+	# nested-body AutoCollider is not mis-reported as sharing this body.
 	var stack: Array[Node] = [body]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
 		for child in node.get_children():
-			if child is AutoCollider and child != self:
+			if child is AutoCollider and child != self and child._nearest_body(child) == body:
 				_warned_shared_body = true
 				push_warning(
 					(
-						"AutoCollider: body '%s' holds multiple AutoCollider nodes; a re-entry of one removes the other's generated polygons. Use one AutoCollider per body (or give each sprite its own body)."
+						"AutoCollider: body '%s' holds multiple AutoCollider nodes that resolve to the same body; a re-entry of one removes the other's generated polygons. Use one AutoCollider per body (or give each sprite its own body)."
 						% body.name
 					)
 				)
